@@ -58,30 +58,42 @@ export function ProjectModal({
       aria-modal="true"
       aria-label={`${project.title} case study`}
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 sm:p-8"
+      className="fixed inset-0 z-50 flex items-start sm:items-center justify-center overflow-y-auto bg-black/80 p-4 sm:p-8"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="grid w-full max-w-[1160px] grid-cols-1 gap-6 lg:grid-cols-12 items-stretch"
+        className="my-auto grid w-full max-w-[1160px] grid-cols-1 gap-6 lg:grid-cols-12 items-stretch"
       >
         {/* Left High-Resolution Live UI Preview Frame */}
         <div className="lg:col-span-7 overflow-hidden rounded-2xl border border-[#D4B475]/40 bg-[#0A0A0D] shadow-2xl flex flex-col">
-          <div className="relative flex-1 bg-[#09090C]">
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={`Open ${project.title} live website`}
+            className="group relative flex-1 bg-[#09090C] block"
+          >
             <canvas
               ref={canvasRef}
               width={1024}
               height={640}
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover transition-opacity group-hover:opacity-95"
             />
-          </div>
+          </a>
           <div className="flex items-center justify-between gap-4 border-t border-white/10 bg-[#09090C] px-5 py-3">
             <div className="flex items-center gap-3 min-w-0">
               <span className="font-mono-tech text-xs text-[#D4B475]">{project.number}</span>
               <span className="truncate text-sm font-semibold text-[#F4F0E8]">{project.title}</span>
             </div>
-            <span className="hidden sm:inline font-mono-tech text-[10px] tracking-[0.16em] text-[#8E8A82]">
-              {project.category}
-            </span>
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center gap-1.5 font-mono-tech text-[11px] tracking-[0.14em] text-[#D4B475] hover:text-[#F4F0E8]"
+            >
+              <span>LIVE SITE</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
           </div>
         </div>
 
@@ -163,7 +175,7 @@ export function ProjectModal({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] tracking-[0.14em] text-[#D4B475] transition-colors hover:text-[#F4F0E8]"
             >
-              <span>{project.liveUrl.includes('.example.com') ? 'CASE ARCHIVE' : 'VISIT LIVE SITE'}</span>
+              <span>VISIT LIVE SITE</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </div>

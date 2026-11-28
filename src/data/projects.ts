@@ -54,7 +54,7 @@ export const PROJECTS: ProjectItem[] = [
     accentHex: '#D4B475',
     bgHex: '#0B0D14',
     imageUrl: heroPinterestPortrait,
-    liveUrl: 'https://asadweb.example.com',
+    liveUrl: './?site=asad-studio',
     themeKind: 'asad',
   },
   {
@@ -69,7 +69,7 @@ export const PROJECTS: ProjectItem[] = [
     accentHex: '#D4B475',
     bgHex: '#18130E',
     imageUrl: nurightPinterest,
-    liveUrl: 'https://nurightparlour.example.com',
+    liveUrl: './?site=nuright',
     themeKind: 'nuright',
   },
   {
@@ -84,7 +84,7 @@ export const PROJECTS: ProjectItem[] = [
     accentHex: '#60A5FA',
     bgHex: '#0A101D',
     imageUrl: overitePinterest,
-    liveUrl: 'https://overite.example.com',
+    liveUrl: './?site=overite',
     themeKind: 'overite',
   },
   {
@@ -99,7 +99,7 @@ export const PROJECTS: ProjectItem[] = [
     accentHex: '#FACC15',
     bgHex: '#11100B',
     imageUrl: urockPinterest,
-    liveUrl: 'https://urockmedia.example.com',
+    liveUrl: './?site=urock',
     themeKind: 'urock',
   },
   {
@@ -114,7 +114,7 @@ export const PROJECTS: ProjectItem[] = [
     accentHex: '#10B981',
     bgHex: '#05070D',
     imageUrl: advantagePinterest,
-    liveUrl: 'https://advantagecare.example.com',
+    liveUrl: './?site=advantage',
     themeKind: 'advantage',
   },
   {
@@ -129,7 +129,7 @@ export const PROJECTS: ProjectItem[] = [
     accentHex: '#F97316',
     bgHex: '#141110',
     imageUrl: fitnovaPinterest,
-    liveUrl: 'https://fitnova.example.com',
+    liveUrl: './?site=fitnova',
     themeKind: 'fitnova',
   },
   {

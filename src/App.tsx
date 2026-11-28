@@ -4,6 +4,7 @@ import { ContactSection } from './components/ContactSection';
 import { HeroSection } from './components/HeroSection';
 import { LoginPage } from './components/LoginPage';
 import { MarqueeBand } from './components/MarqueeBand';
+import { MiniWebsiteViewer } from './components/MiniWebsiteViewer';
 import { Navbar } from './components/Navbar';
 import { NightTunnelSection } from './components/NightTunnelSection';
 import { ProjectModal } from './components/ProjectModal';
@@ -11,6 +12,11 @@ import { StackSection } from './components/StackSection';
 import { ProjectItem } from './data/projects';
 
 export default function App() {
+  const miniSiteId =
+    typeof window !== 'undefined'
+      ? new URLSearchParams(window.location.search).get('site')
+      : null;
+
   const [isDark, setIsDark] = useState(true);
   const [view, setView] = useState<'portfolio' | 'login'>(() =>
     typeof window !== 'undefined' && window.location.hash === '#login' ? 'login' : 'portfolio'
@@ -23,9 +29,9 @@ export default function App() {
   // Sync Tailwind v4 dark class on <html>
   useEffect(() => {
     const root = document.documentElement;
-    if (isDark) root.classList.add('dark');
+    if (miniSiteId || isDark) root.classList.add('dark');
     else root.classList.remove('dark');
-  }, [isDark]);
+  }, [isDark, miniSiteId]);
 
   // Sync URL hash for #login navigation
   useEffect(() => {
@@ -36,6 +42,10 @@ export default function App() {
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, [view]);
+
+  if (miniSiteId) {
+    return <MiniWebsiteViewer siteId={miniSiteId} />;
+  }
 
   const openLogin = () => {
     setView('login');
